@@ -88,13 +88,14 @@ among the corrected ones.
 The mouth moves in two ways:
 
 - **in the script**: step 2 takes care of it;
-- **in the animations (`.pam`)**: the game has two sets, in `chara` and in `motionNE`. In the undub **two
-  paths were redirected inside the executable** `kh3d.elf`, so the game loads the right animations without copying
+- **in the animations (`.pam`)**: the game has two sets, in `chara` and in `motionNE`. In the undub **the
+  two paths were swapped inside the executable** `kh3d.elf`: where it said `chara` it now says `motionNE`, and
+  vice versa. This way the game loads the right animations without copying
   any file. Without this step, in some scenes the mouth may follow the English voices.
 
-A path in the executable can be changed with a hex editor, working on a copy. The new text cannot be longer than
-the old one, and if it is shorter the remaining space must be filled with `00` bytes: the file must keep the same
-size. **The two exact paths are not listed here yet.**
+A path in the executable can be changed with a hex editor, working on a copy. The file must keep the same size:
+if the new text is shorter, fill the remaining space with `00` bytes; if it is longer, it can only use the free
+`00` bytes right after it, leaving at least one at the end.
 
 `4_confronta_animazioni.py` lists the animations that differ between the two folders (it needs the archives
 extracted).
