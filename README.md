@@ -88,9 +88,13 @@ già fra quelli corretti.
 La bocca si muove in due modi:
 
 - **nel copione**: si sistema da sola al punto 2;
-- **nelle animazioni (`.pam`)**: il gioco ne ha due serie, in `chara` e in `motionNE`. Nell'undub quella
-  giusta è stata scelta modificando `kh3d.elf`. **Questo passaggio non è ancora documentato**: senza, in alcune
-  scene la bocca può seguire le voci inglesi.
+- **nelle animazioni (`.pam`)**: il gioco ne ha due serie, in `chara` e in `motionNE`. Nell'undub sono
+  stati **reindirizzati due percorsi dentro l'eseguibile** `kh3d.elf`, così il gioco carica le animazioni giuste
+  senza dover copiare nessun file. Senza questo passaggio, in alcune scene la bocca può seguire le voci inglesi.
+
+Un percorso nell'eseguibile si cambia con un editor esadecimale, lavorando su una copia. Il testo nuovo non può
+essere più lungo di quello vecchio, e se è più corto lo spazio che avanza va riempito con byte `00`: il file deve
+restare della stessa dimensione. **I due percorsi esatti non sono ancora riportati qui.**
 
 `4_confronta_animazioni.py` elenca le animazioni diverse fra le due cartelle (vuole gli archivi estratti).
 
