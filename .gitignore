@@ -1,0 +1,19 @@
+# Mai caricare file del gioco
+*.psarc
+*.pkg
+*.exa
+*.ctd
+*.ctt
+*.scd
+*.pam
+*.mp4
+*.elf
+*.bin
+*.self
+*.cci
+*.3ds
+kh3d_first/
+kh3d_second/
+# Python
+__pycache__/
+*.pyc
